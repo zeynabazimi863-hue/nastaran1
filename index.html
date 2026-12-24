@@ -12,8 +12,6 @@
 	<link rel="stylesheet" href="css/plugins/font-awesome.css">
 	<link rel="stylesheet" href="css/plugins/magnific-popup.css">
 	<link rel="stylesheet" href="css/plugins/simplebar.css">
-	<link rel="stylesheet" href="css/plugins/owl.carousel.min.css">
-	<link rel="stylesheet" href="css/plugins/owl.theme.default.min.css">
 	<link rel="stylesheet" href="css/plugins/jquery.animatedheadline.css">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
@@ -26,7 +24,6 @@
 	<link rel="stylesheet" class="box-st" href="css/settings/box/circle.css">
 	<link rel="stylesheet" class="box-tl" href="css/settings/title/title.css">
 	<link rel="stylesheet" class="style-cl" href="css/settings/color/green-color.css">
-	<link rel="stylesheet" href="setting/style-demo.css">
 
 	<link rel="shortcut icon" type="image/png" href="img/1695010-دم-نهنگ-آراسته-تصویر-برداری-جدا-شده-در-پس-زمینه-سفید.PNG">
 	<meta name="theme-color" content="#0e0f10">
@@ -37,7 +34,6 @@
 		::-webkit-scrollbar-thumb { background: #a39b72; border-radius: 10px; }
 		::-webkit-scrollbar-thumb:hover { background: #d8a276; }
 
-		/* سایدبار هم‌رنگ تم */
 		nav.header-main {
 			background-color: rgba(163, 155, 114, 0.15) !important;
 			backdrop-filter: blur(15px);
@@ -148,7 +144,6 @@
 		.poem-box:hover p { color: #d8a276 !important; text-shadow: 0 0 20px rgba(216,162,118,0.3); }
 		.poem-box span { display: inline-block; margin-top: 10px; opacity: 0.7; }
 
-		/* عنوان زبان‌ها وسط‌چین و هم‌اندازه بقیه عنوان‌ها */
 		.lang-title-wrap {
 			text-align: center !important;
 			border: none !important;
@@ -176,7 +171,6 @@
 		}
 		.page .row > div { animation: fadeInUp 0.8s ease forwards; }
 
-		/* موزیک توست */
 		.music-toast {
 			position: fixed;
 			top: -100px;
@@ -233,47 +227,50 @@
 			to { transform: scale(1.2); opacity: 1; }
 		}
 
-		/* منوی کشویی فیلتر گالری */
-		.gallery-filter-select {
-			display: inline-block;
-			margin: 0 auto 40px auto;
-			text-align: center;
-			width: 100%;
+		/* ===== لایت‌باکس سفارشی ===== */
+		#customLightbox {
+			display: none;
+			position: fixed;
+			inset: 0;
+			background: rgba(0, 0, 0, 0.92);
+			z-index: 99999;
+			align-items: center;
+			justify-content: center;
+			padding: 20px;
 		}
-		.gallery-filter-select select {
-			background: rgba(163, 155, 114, 0.15);
-			color: #fff;
-			border: 1px solid rgba(216, 162, 118, 0.4);
-			padding: 12px 35px 12px 20px;
-			border-radius: 50px;
-			font-size: 14px;
-			font-family: inherit;
+		#customLightbox.open { display: flex; }
+		#customLightbox img {
+			max-width: 92vw;
+			max-height: 88vh;
+			border-radius: 10px;
+			box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+		}
+		#lightboxClose {
+			position: absolute;
+			top: 20px;
+			left: 20px;
+			width: 48px;
+			height: 48px;
+			border-radius: 50%;
+			background: rgba(20,20,20,0.9);
+			color: #d8a276;
+			font-size: 30px;
+			line-height: 44px;
+			text-align: center;
+			border: 1px solid rgba(216,162,118,0.6);
 			cursor: pointer;
-			outline: none;
-			appearance: none;
-			-webkit-appearance: none;
-			-moz-appearance: none;
-			background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8a276' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-			background-repeat: no-repeat;
-			background-position: left 15px center;
-			background-size: 16px;
+			font-weight: bold;
 			transition: all 0.3s ease;
 		}
-		.gallery-filter-select select:hover {
-			border-color: #d8a276;
-			background-color: rgba(216, 162, 118, 0.2);
-		}
-		.gallery-filter-select select option {
-			background: #141414;
-			color: #fff;
+		#lightboxClose:hover {
+			background: #d8a276;
+			color: #0e0f10;
+			transform: scale(1.1) rotate(90deg);
 		}
 
-		/* ===== نمایش فشرده و مشابه دسکتاپ در موبایل ===== */
+		/* ===== نمایش فشرده در موبایل ===== */
 		@media (max-width: 767px) {
-
-			html {
-				font-size: 13px;
-			}
+			html { font-size: 13px; }
 
 			.container {
 				padding-left: 10px !important;
@@ -281,56 +278,44 @@
 				max-width: 100% !important;
 			}
 
-			.header-page h2 {
-				font-size: 20px !important;
-			}
+			.header-page h2 { font-size: 20px !important; }
 			.header-box h3,
-			.lang-title-wrap h3 {
-				font-size: 16px !important;
-			}
+			.lang-title-wrap h3 { font-size: 16px !important; }
 
+			/* صفحه اطلاعات: کارت‌ها دو تا دو تا کنار هم */
 			.pt-about .inter-icon {
-				padding: 12px 6px !important;
+				padding: 10px 4px !important;
+				margin: 6px 0 !important;
+				border-radius: 12px !important;
 			}
 			.pt-about .inter-icon i {
-				width: 36px !important;
-				height: 36px !important;
-				font-size: 16px !important;
-				margin-bottom: 8px !important;
-			}
-			.pt-about .desc-inter h6 {
-				font-size: 11px !important;
-			}
-
-			.lang-card {
-				padding: 10px 4px !important;
-			}
-			.lang-card i {
-				font-size: 18px !important;
+				width: 30px !important;
+				height: 30px !important;
+				font-size: 13px !important;
 				margin-bottom: 5px !important;
 			}
-			.lang-card p {
-				font-size: 11px !important;
-			}
-
-			.experience {
-				padding: 15px !important;
-			}
-			.experience h4 {
-				font-size: 12px !important;
-			}
-			.experience span {
+			.pt-about .desc-inter h6 {
 				font-size: 10px !important;
+				line-height: 1.4 !important;
+				margin: 0 !important;
 			}
-			.play-btn {
-				width: 32px !important;
-				height: 32px !important;
+			.pt-about .row > [class*="col-lg-3"] {
+				flex: 0 0 50% !important;
+				max-width: 50% !important;
+				padding-left: 4px !important;
+				padding-right: 4px !important;
 			}
 
-			.poem-box p {
-				font-size: 14px !important;
-				line-height: 2 !important;
-			}
+			.lang-card { padding: 6px 3px !important; }
+			.lang-card i { font-size: 14px !important; margin-bottom: 3px !important; }
+			.lang-card p { font-size: 10px !important; }
+
+			.experience { padding: 12px !important; }
+			.experience h4 { font-size: 12px !important; }
+			.experience span { font-size: 10px !important; }
+			.play-btn { width: 28px !important; height: 28px !important; }
+
+			.poem-box p { font-size: 14px !important; line-height: 2 !important; }
 
 			.portfolio-items .item {
 				flex: 0 0 50% !important;
@@ -341,9 +326,13 @@
 				margin-bottom: 10px !important;
 			}
 
-			.gallery-filter-select select {
-				padding: 8px 25px 8px 15px !important;
-				font-size: 12px !important;
+			#lightboxClose {
+				width: 40px;
+				height: 40px;
+				line-height: 36px;
+				font-size: 24px;
+				top: 10px;
+				left: 10px;
 			}
 
 			.header-mobile {
@@ -366,7 +355,6 @@
 								<h2>منو</h2>
 							</div>
 
-							<!-- Left Block / Navigation -->
 							<nav class="header-main" data-simplebar>
 								<div class="logo"><br>
 									<img src="img/1695010-دم-نهنگ-آراسته-تصویر-برداری-جدا-شده-در-پس-زمینه-سفید.PNG" alt="logo" style="filter: drop-shadow(0 0 10px rgba(216,162,118,0.3));">
@@ -393,7 +381,6 @@
 								</a>
 							</nav>
 
-							<!-- Home Section -->
 							<div class="pt-home" style="background-image: url('img/IMG_20260707_194155_748.jpg')">
 								<section>
 									<div class="banner">
@@ -409,13 +396,13 @@
 									<div class="social">
 										<ul>
 											<li><a href="https://t.me/Nstrn_yv" target="_blank"><i class="fab fa-telegram"></i></a></li>
-											<li><a href="https://instagram.com/nastaran_yvri" target="_blank"><i class="fab fa-instagram"></i></a></li>
+											<li><a href="https://instagram.com/im._.sarabahramii" target="_blank"><i class="fab fa-instagram"></i></a></li>
 										</ul>
 									</div>
 								</section>
 							</div>
 
-							<!-- About Section -->
+							<!-- About -->
 							<div class="page pt-about" data-simplebar style="background-color: #a39b724d;">
 								<section class="container">
 									<div class="header-page mt-70 mob-mt">
@@ -423,7 +410,6 @@
 										<span></span>
 									</div>
 
-									<!-- Interests -->
 									<div class="row mt-100">
 										<div class="col-md-12">
 											<div class="header-box mb-50">
@@ -492,7 +478,6 @@
 
 									<br><br>
 
-									<!-- Dislikes -->
 									<div class="row mt-100">
 										<div class="col-md-12">
 											<div class="header-box mb-50">
@@ -561,7 +546,6 @@
 
 									<br><br>
 
-									<!-- Poems -->
 									<div class="row mt-100">
 										<div class="col-md-12">
 											<div class="header-box mb-50">
@@ -591,7 +575,7 @@
 								</section>
 							</div>
 
-							<!-- Resume Section -->
+							<!-- Resume -->
 							<div class="page pt-resume" data-simplebar style="background-color: #a39b724d;">
 								<section class="container">
 									<div class="header-page mt-70 mob-mt">
@@ -647,7 +631,6 @@
 									</div>
 
 									<div class="row mt-100">
-										<!-- Languages -->
 										<div class="col-lg-6 col-sm-12">
 											<div class="lang-title-wrap">
 												<h3>زبان‌ها</h3>
@@ -689,7 +672,6 @@
 											</div>
 										</div>
 
-										<!-- Playlist -->
 										<div class="col-lg-6 col-sm-12">
 											<div class="header-box mb-50 mob-box-mt">
 												<h3>پلی‌لیست روزهای من</h3>
@@ -762,7 +744,7 @@
 								</section>
 							</div>
 
-							<!-- Portfolio Section -->
+							<!-- Portfolio -->
 							<div class="page pt-portfolio" style="background-color:#a39b724d;" data-simplebar>
 								<section class="container">
 									<div class="header-page mt-70 mob-mt">
@@ -963,10 +945,15 @@
 		</div>
 	</div>
 
+	<!-- ===== لایت‌باکس سفارشی با دکمه × ===== -->
+	<div id="customLightbox">
+		<button id="lightboxClose" title="بستن">×</button>
+		<img id="lightboxImg" src="" alt="">
+	</div>
+
 	<!-- اسکریپت‌ها -->
 	<script src="js/plugins/jquery-3.6.0.min.js"></script>
 	<script src="js/plugins/bootstrap.bundle.min.js"></script>
-	<script src="js/plugins/owl.carousel.min.js"></script>
 	<script src="js/plugins/jquery.magnific-popup.min.js"></script>
 	<script src="js/plugins/simplebar.min.js"></script>
 	<script src="js/plugins/jquery.animatedheadline.js"></script>
@@ -1040,15 +1027,67 @@
 			toast.classList.remove('show');
 			currentAudio = null;
 		}
+
 		document.addEventListener("DOMContentLoaded", function() {
+
+			// منوی موبایل
 			var toggleBtn = document.querySelector('.header-toggle');
 			var headerMain = document.querySelector('.header-main');
-			
 			if (toggleBtn && headerMain) {
 				toggleBtn.addEventListener('click', function() {
 					headerMain.classList.toggle('on');
 				});
 			}
+
+			// انیمیشن چرخشی متن صفحه اصلی
+			var headline = document.querySelector('.cd-headline');
+			if (headline) {
+				var words = headline.querySelectorAll('.cd-words-wrapper b');
+				var currentIndex = 0;
+				if (words.length > 1) {
+					setInterval(function() {
+						words[currentIndex].classList.remove('is-visible');
+						words[currentIndex].classList.add('is-hidden');
+						currentIndex = (currentIndex + 1) % words.length;
+						words[currentIndex].classList.add('is-visible');
+						words[currentIndex].classList.remove('is-hidden');
+					}, 3000);
+				}
+			}
+
+			// لایت‌باکس سفارشی
+			var lightbox = document.getElementById('customLightbox');
+			var lightboxImg = document.getElementById('lightboxImg');
+			var closeBtn = document.getElementById('lightboxClose');
+
+			document.querySelectorAll('.portfolio-items .image-link').forEach(function(link) {
+				link.addEventListener('click', function(e) {
+					e.preventDefault();
+					e.stopPropagation();
+					lightboxImg.src = this.getAttribute('href');
+					lightbox.classList.add('open');
+				});
+			});
+
+			closeBtn.addEventListener('click', function() {
+				lightbox.classList.remove('open');
+				lightboxImg.src = '';
+			});
+
+			lightbox.addEventListener('click', function(e) {
+				if (e.target === lightbox) {
+					lightbox.classList.remove('open');
+					lightboxImg.src = '';
+				}
+			});
+
+			document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+					lightbox.classList.remove('open');
+					lightboxImg.src = '';
+				}
+			});
+
 		});
 	</script>
 </body>
