@@ -1040,6 +1040,16 @@
 			toast.classList.remove('show');
 			currentAudio = null;
 		}
+		document.addEventListener("DOMContentLoaded", function() {
+			var toggleBtn = document.querySelector('.header-toggle');
+			var headerMain = document.querySelector('.header-main');
+			
+			if (toggleBtn && headerMain) {
+				toggleBtn.addEventListener('click', function() {
+					headerMain.classList.toggle('on');
+				});
+			}
+		});
 	</script>
 </body>
 </html>
