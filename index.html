@@ -227,7 +227,7 @@
 			to { transform: scale(1.2); opacity: 1; }
 		}
 
-		/* ===== لایت‌باکس سفارشی ===== */
+		/* ===== لایت‌باکس ===== */
 		#customLightbox {
 			display: none;
 			position: fixed;
@@ -268,76 +268,245 @@
 			transform: scale(1.1) rotate(90deg);
 		}
 
-		/* ===== نمایش فشرده در موبایل ===== */
+		/* ===== رنگ‌آمیزی طرح‌های نسترن ===== */
+		#paintOverlay {
+			position: fixed;
+			inset: 0;
+			z-index: 9998;
+			display: none;
+			overflow: hidden;
+			background:
+				radial-gradient(circle at 15% 20%, #ffe9b8 0%, transparent 45%),
+				radial-gradient(circle at 85% 15%, #b8e0ff 0%, transparent 45%),
+				radial-gradient(circle at 50% 85%, #ffc9e0 0%, transparent 50%),
+				radial-gradient(circle at 90% 80%, #d7f5d0 0%, transparent 45%),
+				#fff8ee;
+		}
+		#paintOverlay.open { display: block; }
+
+		#paintOverlay .paint-header {
+			position: absolute;
+			top: 0; right: 0; left: 0;
+			padding: 12px 20px 4px;
+			text-align: center;
+			z-index: 10;
+			pointer-events: none;
+		}
+		#paintOverlay .paint-header h2 {
+			color: #6b4a1f;
+			font-size: 20px;
+			font-weight: 700;
+			margin: 0;
+			text-shadow: 0 2px 10px rgba(255,255,255,0.8);
+		}
+		#paintOverlay .paint-header p {
+			color: #8a6a3a;
+			font-size: 11px;
+			margin-top: 3px;
+			opacity: 0.9;
+		}
+
+		.paint-close {
+			position: absolute;
+			top: 14px; left: 14px;
+			width: 40px; height: 40px;
+			border-radius: 50%;
+			background: rgba(255,255,255,0.9);
+			color: #b8823a;
+			font-size: 22px;
+			line-height: 36px;
+			text-align: center;
+			border: 1px solid rgba(184,130,58,0.45);
+			cursor: pointer;
+			z-index: 30;
+			font-weight: bold;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+		}
+		.paint-close:hover {
+			background: #b8823a;
+			color: #fff;
+			transform: rotate(90deg) scale(1.08);
+		}
+
+		/* نوار انتخاب طرح */
+		.paint-designs {
+			position: absolute;
+			top: 54px;
+			left: 50%;
+			transform: translateX(-50%);
+			display: flex;
+			gap: 6px;
+			background: rgba(255,255,255,0.9);
+			backdrop-filter: blur(10px);
+			padding: 6px 10px;
+			border-radius: 50px;
+			box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+			z-index: 15;
+			border: 1px solid rgba(184,130,58,0.25);
+			max-width: 94vw;
+			overflow-x: auto;
+		}
+		.paint-design-btn {
+			background: transparent;
+			border: 1px solid rgba(184,130,58,0.3);
+			color: #6b4a1f;
+			padding: 5px 11px;
+			border-radius: 50px;
+			cursor: pointer;
+			font-family: inherit;
+			font-size: 12px;
+			white-space: nowrap;
+			transition: all 0.25s ease;
+			display: flex;
+			align-items: center;
+			gap: 5px;
+		}
+		.paint-design-btn:hover { background: rgba(184,130,58,0.12); }
+		.paint-design-btn.active {
+			background: #b8823a;
+			color: #fff;
+			border-color: #b8823a;
+			box-shadow: 0 0 14px rgba(184,130,58,0.5);
+		}
+		.paint-design-btn span { font-size: 15px; }
+
+		/* نگه‌دارنده‌ی SVG */
+		.paint-stage {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			z-index: 5;
+			padding: 110px 15px 95px;
+		}
+		.paint-stage svg {
+			max-width: 92vw;
+			max-height: 66vh;
+			width: auto;
+			height: auto;
+			filter: drop-shadow(0 10px 30px rgba(0,0,0,0.15));
+		}
+		.paint-part {
+			stroke: #6b4a1f;
+			stroke-width: 3;
+			stroke-linejoin: round;
+			cursor: pointer;
+			transition: fill 0.25s ease, transform 0.15s ease;
+			fill: #ffffff;
+		}
+		.paint-part:hover { fill: #f5ede0; }
+		.paint-part:active { transform: scale(0.98); }
+
+		/* نوار ابزار پایین */
+		.paint-toolbar {
+			position: absolute;
+			bottom: 12px;
+			left: 50%;
+			transform: translateX(-50%);
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			background: rgba(255,255,255,0.92);
+			backdrop-filter: blur(12px);
+			padding: 8px 14px;
+			border-radius: 50px;
+			box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+			z-index: 20;
+			border: 1px solid rgba(184,130,58,0.25);
+			max-width: 96vw;
+		}
+		.paint-palette {
+			display: flex;
+			gap: 5px;
+			align-items: center;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			max-width: 62vw;
+			padding: 2px;
+		}
+		.paint-color {
+			flex: 0 0 auto;
+			width: 24px;
+			height: 24px;
+			border-radius: 50%;
+			cursor: pointer;
+			border: 3px solid transparent;
+			transition: all 0.2s ease;
+			box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+		}
+		.paint-color:hover { transform: scale(1.15); }
+		.paint-color.active {
+			border-color: #6b4a1f;
+			transform: scale(1.2);
+			box-shadow: 0 0 12px rgba(184,130,58,0.7);
+		}
+		.paint-divider {
+			width: 1px;
+			height: 24px;
+			background: rgba(184,130,58,0.3);
+		}
+		.paint-undo-btn, .paint-clear-btn {
+			flex: 0 0 auto;
+			padding: 7px 12px;
+			border-radius: 50px;
+			cursor: pointer;
+			font-family: inherit;
+			font-size: 11px;
+			transition: all 0.3s ease;
+			white-space: nowrap;
+		}
+		.paint-undo-btn {
+			background: rgba(216, 162, 118, 0.18);
+			color: #8a5a1f;
+			border: 1px solid rgba(184,130,58,0.35);
+		}
+		.paint-undo-btn:hover:not(:disabled) { background: #b8823a; color: #fff; }
+		.paint-undo-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+		.paint-clear-btn {
+			background: rgba(255, 107, 107, 0.15);
+			color: #c0392b;
+			border: 1px solid rgba(192, 57, 43, 0.3);
+		}
+		.paint-clear-btn:hover { background: #c0392b; color: #fff; }
+
+		@media (max-width: 767px) {
+			#paintOverlay .paint-header h2 { font-size: 16px; }
+			#paintOverlay .paint-header p { font-size: 10px; }
+			.paint-close { width: 34px; height: 34px; line-height: 30px; font-size: 18px; top: 8px; left: 8px; }
+			.paint-designs { top: 44px; padding: 5px 8px; gap: 5px; }
+			.paint-design-btn { padding: 4px 8px; font-size: 10px; }
+			.paint-design-btn span { font-size: 12px; }
+			.paint-toolbar { bottom: 8px; padding: 6px 8px; gap: 5px; }
+			.paint-color { width: 20px; height: 20px; }
+			.paint-undo-btn, .paint-clear-btn { padding: 5px 8px; font-size: 10px; }
+			.paint-stage { padding: 85px 8px 80px; }
+			.paint-palette { max-width: 55vw; }
+		}
+
+		/* ===== موبایل ===== */
 		@media (max-width: 767px) {
 			html { font-size: 13px; }
-
-			.container {
-				padding-left: 10px !important;
-				padding-right: 10px !important;
-				max-width: 100% !important;
-			}
-
+			.container { padding-left: 10px !important; padding-right: 10px !important; max-width: 100% !important; }
 			.header-page h2 { font-size: 20px !important; }
-			.header-box h3,
-			.lang-title-wrap h3 { font-size: 16px !important; }
-
-			/* صفحه اطلاعات: کارت‌ها دو تا دو تا کنار هم */
-			.pt-about .inter-icon {
-				padding: 10px 4px !important;
-				margin: 6px 0 !important;
-				border-radius: 12px !important;
-			}
-			.pt-about .inter-icon i {
-				width: 30px !important;
-				height: 30px !important;
-				font-size: 13px !important;
-				margin-bottom: 5px !important;
-			}
-			.pt-about .desc-inter h6 {
-				font-size: 10px !important;
-				line-height: 1.4 !important;
-				margin: 0 !important;
-			}
-			.pt-about .row > [class*="col-lg-3"] {
-				flex: 0 0 50% !important;
-				max-width: 50% !important;
-				padding-left: 4px !important;
-				padding-right: 4px !important;
-			}
-
+			.header-box h3, .lang-title-wrap h3 { font-size: 16px !important; }
+			.pt-about .inter-icon { padding: 10px 4px !important; margin: 6px 0 !important; border-radius: 12px !important; }
+			.pt-about .inter-icon i { width: 30px !important; height: 30px !important; font-size: 13px !important; margin-bottom: 5px !important; }
+			.pt-about .desc-inter h6 { font-size: 10px !important; line-height: 1.4 !important; margin: 0 !important; }
+			.pt-about .row > [class*="col-lg-3"] { flex: 0 0 50% !important; max-width: 50% !important; padding-left: 4px !important; padding-right: 4px !important; }
 			.lang-card { padding: 6px 3px !important; }
 			.lang-card i { font-size: 14px !important; margin-bottom: 3px !important; }
 			.lang-card p { font-size: 10px !important; }
-
 			.experience { padding: 12px !important; }
 			.experience h4 { font-size: 12px !important; }
 			.experience span { font-size: 10px !important; }
 			.play-btn { width: 28px !important; height: 28px !important; }
-
 			.poem-box p { font-size: 14px !important; line-height: 2 !important; }
-
-			.portfolio-items .item {
-				flex: 0 0 50% !important;
-				max-width: 50% !important;
-				padding: 5px !important;
-			}
-			.portfolio-items figure {
-				margin-bottom: 10px !important;
-			}
-
-			#lightboxClose {
-				width: 40px;
-				height: 40px;
-				line-height: 36px;
-				font-size: 24px;
-				top: 10px;
-				left: 10px;
-			}
-
-			.header-mobile {
-				background-color: rgba(163, 155, 114, 0.4) !important;
-			}
+			.portfolio-items .item { flex: 0 0 50% !important; max-width: 50% !important; padding: 5px !important; }
+			.portfolio-items figure { margin-bottom: 10px !important; }
+			#lightboxClose { width: 40px; height: 40px; line-height: 36px; font-size: 24px; top: 10px; left: 10px; }
+			.header-mobile { background-color: rgba(163, 155, 114, 0.4) !important; }
 		}
 	</style>
 </head>
@@ -371,6 +540,9 @@
 									</li>
 									<li data-tooltip="عکس" data-position="top">
 										<a href="#portfolio" class="icon-p fas fa-camera"></a>
+									</li>
+									<li data-tooltip="رنگ‌آمیزی" data-position="top">
+										<a href="javascript:void(0)" id="paintMenuBtn" class="fas fa-palette"></a>
 									</li>
 								</ul>
 								<a class="music-bg">
@@ -582,7 +754,7 @@
 													<span style="color: #d8a276; font-size: 13px;">- از شعر های عزیزت</span>
 												</div>
 												<hr style="border-color: #ffffff1a; margin: 30px 0;">
-												<div class="poem-box">
+												<div class="poem-box" style="margin-bottom: 30px;">
 													<p style="font-size: 20px; line-height: 2.5; color: #fff;">من گرچه از نظر یار خاکساز شدم <br> رقیب نیز چنین محترم نخواهد ماند</p>
 													<span style="color: #d8a276; font-size: 13px;">- از شعر های مورد علاقه  </span>
 												</div>
@@ -973,10 +1145,39 @@
 		</div>
 	</div>
 
-	<!-- ===== لایت‌باکس سفارشی با دکمه × ===== -->
+	<!-- لایت‌باکس -->
 	<div id="customLightbox">
 		<button id="lightboxClose" title="بستن">×</button>
 		<img id="lightboxImg" src="" alt="">
+	</div>
+
+	<!-- ===== رنگ‌آمیزی طرح‌های نسترن ===== -->
+	<div id="paintOverlay">
+		<button class="paint-close" id="paintCloseBtn" title="بستن">×</button>
+		<div class="paint-header">
+			<h2>رنگ‌آمیزی طرح‌های نسترن</h2>
+			<p>یه طرح و یه رنگ انتخاب کن، بعد روی هر تیکه بزن!</p>
+		</div>
+
+		<div class="paint-designs" id="paintDesigns">
+			<button class="paint-design-btn active" data-design="turtle"><span>🐢</span> لاک‌پشت</button>
+			<button class="paint-design-btn" data-design="sunflower"><span>🌻</span> آفتابگردون</button>
+			<button class="paint-design-btn" data-design="rose"><span>🌹</span> گل رز</button>
+			<button class="paint-design-btn" data-design="brideflower"><span>🌸</span> گل عروس</button>
+			<button class="paint-design-btn" data-design="whale"><span>🐋</span> وال آبی</button>
+			<button class="paint-design-btn" data-design="butterfly"><span>🦋</span> پروانه</button>
+			<button class="paint-design-btn" data-design="ladybug"><span>🐞</span> کفشدوزک</button>
+			
+		</div>
+
+		<div class="paint-stage" id="paintStage"></div>
+
+		<div class="paint-toolbar">
+			<div class="paint-palette" id="paintPalette"></div>
+			<div class="paint-divider"></div>
+			<button class="paint-undo-btn" id="paintUndoBtn" disabled>↶ برگشت</button>
+			<button class="paint-clear-btn" id="paintClearBtn">پاک کردن</button>
+		</div>
 	</div>
 
 	<!-- اسکریپت‌ها -->
@@ -1067,7 +1268,7 @@
 				});
 			}
 
-			// انیمیشن چرخشی متن صفحه اصلی
+			// انیمیشن چرخشی متن
 			var headline = document.querySelector('.cd-headline');
 			if (headline) {
 				var words = headline.querySelectorAll('.cd-words-wrapper b');
@@ -1083,7 +1284,7 @@
 				}
 			}
 
-			// لایت‌باکس سفارشی
+			// لایت‌باکس
 			var lightbox = document.getElementById('customLightbox');
 			var lightboxImg = document.getElementById('lightboxImg');
 			var closeBtn = document.getElementById('lightboxClose');
@@ -1113,6 +1314,235 @@
 				if (e.key === 'Escape' && lightbox.classList.contains('open')) {
 					lightbox.classList.remove('open');
 					lightboxImg.src = '';
+				}
+			});
+
+			// ===== رنگ‌آمیزی طرح‌های نسترن =====
+			var paintOverlay = document.getElementById('paintOverlay');
+			var paintCloseBtn = document.getElementById('paintCloseBtn');
+			var paintClearBtn = document.getElementById('paintClearBtn');
+			var paintUndoBtn = document.getElementById('paintUndoBtn');
+			var paintMenuBtn = document.getElementById('paintMenuBtn');
+			var paintPalette = document.getElementById('paintPalette');
+			var paintStage = document.getElementById('paintStage');
+			var paintDesigns = document.getElementById('paintDesigns');
+
+			var paletteColors = [
+				'#ff6b6b','#ff922b','#ffd43b','#a9e34b','#69db7c',
+				'#38d9a9','#4dabf7','#748ffc','#9775fa','#da77f2',
+				'#f783ac','#e64980','#c0392b','#ffa8a8','#ffe066',
+				'#b2f2bb','#99e9f2','#d0bfff','#6b4a1f','#ffffff'
+			];
+			var selectedColor = '#ff6b6b';
+			var historyStack = [];
+			var currentDesign = 'turtle';
+
+			// طرح‌های SVG
+			var designs = {
+				turtle: `
+					<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+						<ellipse class="paint-part" data-part="shell" cx="200" cy="160" rx="100" ry="80" />
+						<ellipse class="paint-part" data-part="shellInner" cx="200" cy="160" rx="70" ry="55" />
+						<circle class="paint-part" data-part="s1" cx="150" cy="130" r="14" />
+						<circle class="paint-part" data-part="s2" cx="250" cy="130" r="14" />
+						<circle class="paint-part" data-part="s3" cx="150" cy="190" r="14" />
+						<circle class="paint-part" data-part="s4" cx="250" cy="190" r="14" />
+						<circle class="paint-part" data-part="s5" cx="200" cy="160" r="12" />
+						<ellipse class="paint-part" data-part="head" cx="320" cy="160" rx="32" ry="24" />
+						<ellipse class="paint-part" data-part="tail" cx="80" cy="160" rx="18" ry="10" />
+						<ellipse class="paint-part" data-part="leg1" cx="130" cy="225" rx="24" ry="15" />
+						<ellipse class="paint-part" data-part="leg2" cx="270" cy="225" rx="24" ry="15" />
+						<circle class="paint-part" data-part="eye" cx="330" cy="152" r="5" />
+					</svg>
+				`,
+				sunflower: `
+					<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+						<path class="paint-part" data-part="stem" d="M200 280 Q195 390 190 490" />
+						<path class="paint-part" data-part="leafL" d="M198 390 Q110 350 90 430 Q160 450 198 420 Z" />
+						<path class="paint-part" data-part="leafR" d="M200 350 Q290 310 310 390 Q240 410 200 380 Z" />
+						<path class="paint-part" data-part="p1" d="M200 200 Q160 70 200 25 Q240 70 200 200 Z" />
+						<path class="paint-part" data-part="p2" d="M200 200 Q275 115 335 100 Q325 175 200 200 Z" />
+						<path class="paint-part" data-part="p3" d="M200 200 Q295 180 345 240 Q280 285 200 200 Z" />
+						<path class="paint-part" data-part="p4" d="M200 200 Q275 265 285 340 Q210 305 200 200 Z" />
+						<path class="paint-part" data-part="p5" d="M200 200 Q180 295 200 350 Q220 295 200 200 Z" />
+						<path class="paint-part" data-part="p6" d="M200 200 Q120 275 110 340 Q170 305 200 200 Z" />
+						<path class="paint-part" data-part="p7" d="M200 200 Q95 180 55 240 Q120 285 200 200 Z" />
+						<path class="paint-part" data-part="p8" d="M200 200 Q120 110 65 100 Q80 175 200 200 Z" />
+						<circle class="paint-part" data-part="center" cx="200" cy="200" r="48" />
+						<circle class="paint-part" data-part="centerInner" cx="200" cy="200" r="28" />
+					</svg>
+				`,
+				rose: `
+					<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+						<path class="paint-part" data-part="stem" d="M200 290 Q195 395 190 490" />
+						<path class="paint-part" data-part="leafL" d="M198 390 Q110 350 90 430 Q160 450 198 420 Z" />
+						<path class="paint-part" data-part="leafR" d="M200 350 Q290 310 310 390 Q240 410 200 380 Z" />
+						<path class="paint-part" data-part="outer1" d="M200 200 Q120 120 140 90 Q170 120 200 200 Z" />
+						<path class="paint-part" data-part="outer2" d="M200 200 Q280 120 260 90 Q230 120 200 200 Z" />
+						<path class="paint-part" data-part="outer3" d="M200 200 Q280 280 260 310 Q230 280 200 200 Z" />
+						<path class="paint-part" data-part="outer4" d="M200 200 Q120 280 140 310 Q170 280 200 200 Z" />
+						<circle class="paint-part" data-part="mid" cx="200" cy="200" r="75" />
+						<circle class="paint-part" data-part="inner" cx="200" cy="200" r="50" />
+						<circle class="paint-part" data-part="core" cx="200" cy="200" r="25" />
+					</svg>
+				`,
+				brideflower: `
+					<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+						<path class="paint-part" data-part="stem" d="M200 290 Q195 395 190 490" />
+						<path class="paint-part" data-part="leafL" d="M198 390 Q110 350 90 430 Q160 450 198 420 Z" />
+						<path class="paint-part" data-part="leafR" d="M200 350 Q290 310 310 390 Q240 410 200 380 Z" />
+						<ellipse class="paint-part" data-part="p1" cx="200" cy="130" rx="38" ry="75" />
+						<ellipse class="paint-part" data-part="p2" cx="200" cy="130" rx="38" ry="75" transform="rotate(45 200 200)" />
+						<ellipse class="paint-part" data-part="p3" cx="200" cy="130" rx="38" ry="75" transform="rotate(90 200 200)" />
+						<ellipse class="paint-part" data-part="p4" cx="200" cy="130" rx="38" ry="75" transform="rotate(135 200 200)" />
+						<circle class="paint-part" data-part="center" cx="200" cy="200" r="38" />
+						<circle class="paint-part" data-part="centerInner" cx="200" cy="200" r="20" />
+					</svg>
+				`,
+				whale: `
+					<svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+						<path class="paint-part" data-part="body" d="M60 160 Q90 90 200 90 Q340 90 400 150 Q430 180 410 220 Q380 240 300 240 Q150 250 80 220 Q50 200 60 160 Z" />
+						<path class="paint-part" data-part="belly" d="M100 210 Q200 230 340 210 Q360 225 300 238 Q150 248 100 225 Z" />
+						<path class="paint-part" data-part="fin" d="M240 200 Q270 240 230 250 Q220 220 240 200 Z" />
+						<path class="paint-part" data-part="tail1" d="M410 180 Q450 130 480 140 Q470 180 410 190 Z" />
+						<path class="paint-part" data-part="tail2" d="M410 190 Q460 220 480 250 Q440 250 400 210 Z" />
+						<circle class="paint-part" data-part="eye" cx="150" cy="140" r="7" />
+						<path class="paint-part" data-part="mouth" d="M80 175 Q120 185 170 175 Q140 195 90 190 Z" />
+					</svg>
+				`,
+				butterfly: `
+					<svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+						<path class="paint-part" data-part="wingUL" d="M200 160 Q120 70 70 100 Q60 140 130 170 Q160 175 200 160 Z" />
+						<path class="paint-part" data-part="wingUR" d="M200 160 Q280 70 330 100 Q340 140 270 170 Q240 175 200 160 Z" />
+						<path class="paint-part" data-part="wingLL" d="M200 160 Q130 220 90 260 Q120 290 170 240 Q190 210 200 160 Z" />
+						<path class="paint-part" data-part="wingLR" d="M200 160 Q270 220 310 260 Q280 290 230 240 Q210 210 200 160 Z" />
+						<ellipse class="paint-part" data-part="body" cx="200" cy="170" rx="10" ry="50" />
+						<circle class="paint-part" data-part="head" cx="200" cy="115" r="14" />
+						<circle class="paint-part" data-part="eyeL" cx="192" cy="112" r="3" />
+						<circle class="paint-part" data-part="eyeR" cx="208" cy="112" r="3" />
+						<path class="paint-part" data-part="antennaL" d="M195 105 Q175 70 170 60" />
+						<path class="paint-part" data-part="antennaR" d="M205 105 Q225 70 230 60" />
+						<circle class="paint-part" data-part="spot1" cx="120" cy="120" r="10" />
+						<circle class="paint-part" data-part="spot2" cx="280" cy="120" r="10" />
+						<circle class="paint-part" data-part="spot3" cx="140" cy="240" r="8" />
+						<circle class="paint-part" data-part="spot4" cx="260" cy="240" r="8" />
+					</svg>
+				`,
+				ladybug: `
+					<svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg">
+						<ellipse class="paint-part" data-part="body" cx="200" cy="200" rx="130" ry="110" />
+						<path class="paint-part" data-part="wingL" d="M200 90 Q200 310 90 290 Q40 250 60 180 Q80 110 140 95 Q170 90 200 90 Z" />
+						<path class="paint-part" data-part="wingR" d="M200 90 Q200 310 310 290 Q360 250 340 180 Q320 110 260 95 Q230 90 200 90 Z" />
+						<circle class="paint-part" data-part="spot1" cx="120" cy="150" r="16" />
+						<circle class="paint-part" data-part="spot2" cx="280" cy="150" r="16" />
+						<circle class="paint-part" data-part="spot3" cx="110" cy="240" r="16" />
+						<circle class="paint-part" data-part="spot4" cx="290" cy="240" r="16" />
+						<circle class="paint-part" data-part="spot5" cx="200" cy="180" r="14" />
+						<circle class="paint-part" data-part="head" cx="200" cy="80" r="45" />
+						<circle class="paint-part" data-part="eyeL" cx="180" cy="75" r="7" />
+						<circle class="paint-part" data-part="eyeR" cx="220" cy="75" r="7" />
+						<path class="paint-part" data-part="antennaL" d="M185 40 Q165 10 155 5" />
+						<path class="paint-part" data-part="antennaR" d="M215 40 Q235 10 245 5" />
+					</svg>
+				`,
+				
+			};
+
+			function updateUndoBtn() {
+				if (paintUndoBtn) paintUndoBtn.disabled = historyStack.length === 0;
+			}
+
+			function renderDesign(name) {
+				if (!paintStage || !designs[name]) return;
+				paintStage.innerHTML = designs[name];
+				paintStage.querySelectorAll('.paint-part').forEach(function(part) {
+					part.style.fill = '#ffffff';
+					part.addEventListener('click', function() {
+						var oldFill = part.style.fill || '#ffffff';
+						historyStack.push({ el: part, prevFill: oldFill });
+						part.style.fill = selectedColor;
+						updateUndoBtn();
+					});
+				});
+				historyStack = [];
+				updateUndoBtn();
+			}
+
+			// پالت رنگ
+			if (paintPalette) {
+				paletteColors.forEach(function(color, idx) {
+					var swatch = document.createElement('div');
+					swatch.className = 'paint-color' + (idx === 0 ? ' active' : '');
+					swatch.style.background = color;
+					if (color === '#ffffff') swatch.style.border = '1px solid rgba(184,130,58,0.4)';
+					swatch.dataset.color = color;
+					swatch.addEventListener('click', function() {
+						selectedColor = color;
+						paintPalette.querySelectorAll('.paint-color').forEach(function(c) {
+							c.classList.remove('active');
+						});
+						swatch.classList.add('active');
+					});
+					paintPalette.appendChild(swatch);
+				});
+			}
+
+			// انتخاب طرح
+			if (paintDesigns) {
+				paintDesigns.querySelectorAll('.paint-design-btn').forEach(function(btn) {
+					btn.addEventListener('click', function() {
+						currentDesign = btn.dataset.design;
+						paintDesigns.querySelectorAll('.paint-design-btn').forEach(function(b) {
+							b.classList.remove('active');
+						});
+						btn.classList.add('active');
+						renderDesign(currentDesign);
+					});
+				});
+			}
+
+			function openPaint() {
+				if (!paintOverlay) return;
+				paintOverlay.classList.add('open');
+				if (headerMain) headerMain.classList.remove('on');
+				if (!paintStage.innerHTML.trim()) renderDesign(currentDesign);
+			}
+			function closePaint() {
+				if (paintOverlay) paintOverlay.classList.remove('open');
+			}
+
+			if (paintMenuBtn) {
+				paintMenuBtn.addEventListener('click', function(e) {
+					e.preventDefault();
+					openPaint();
+				});
+			}
+			if (paintCloseBtn) paintCloseBtn.addEventListener('click', closePaint);
+
+			if (paintUndoBtn) {
+				paintUndoBtn.addEventListener('click', function() {
+					if (historyStack.length === 0) return;
+					var last = historyStack.pop();
+					last.el.style.fill = last.prevFill;
+					updateUndoBtn();
+				});
+			}
+
+			if (paintClearBtn) {
+				paintClearBtn.addEventListener('click', function() {
+					if (paintStage) {
+						paintStage.querySelectorAll('.paint-part').forEach(function(part) {
+							part.style.fill = '#ffffff';
+						});
+					}
+					historyStack = [];
+					updateUndoBtn();
+				});
+			}
+
+			document.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape' && paintOverlay && paintOverlay.classList.contains('open')) {
+					closePaint();
 				}
 			});
 
