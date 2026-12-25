@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>سایت شخصی نسترن</title>
+
+	<!-- CSS Plugins -->
+	<link rel="stylesheet" href="css/plugins/bootstrap.min.css">
+	<link rel="stylesheet" href="css/plugins/font-awesome.css">
+	<link rel="stylesheet" href="css/plugins/magnific-popup.css">
+	<link rel="stylesheet" href="css/plugins/simplebar.css">
+	<link rel="stylesheet" href="css/plugins/owl.carousel.min.css">
+	<link rel="stylesheet" href="css/plugins/owl.theme.default.min.css">
+	<link rel="stylesheet" href="css/plugins/jquery.animatedheadline.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+	<!-- CSS Base -->
+	<link rel="stylesheet" class="theme-st" href="css/style-dark.css">
+
+	<!-- Settings Style -->
+	<link rel="stylesheet" class="pos-nav" href="css/settings/right-nav.css">
+	<link rel="stylesheet" class="box-bd" href="css/settings/box/box.css">
+	<link rel="stylesheet" class="box-st" href="css/settings/box/circle.css">
+	<link rel="stylesheet" class="box-tl" href="css/settings/title/title.css">
+	<link rel="stylesheet" class="style-cl" href="css/settings/color/green-color.css">
+	<link rel="stylesheet" href="setting/style-demo.css">
+
+	<link rel="shortcut icon" type="image/png" href="img/1695010-دم-نهنگ-آراسته-تصویر-برداری-جدا-شده-در-پس-زمینه-سفید.PNG">
+	<meta name="theme-color" content="#0e0f10">
+
+	<style>
+		::-webkit-scrollbar { width: 8px; }
+		::-webkit-scrollbar-track { background: #0e0f10; }
+		::-webkit-scrollbar-thumb { background: #a39b72; border-radius: 10px; }
+		::-webkit-scrollbar-thumb:hover { background: #d8a276; }
+
+		/* سایدبار هم‌رنگ تم */
+		nav.header-main {
+			background-color: rgba(163, 155, 114, 0.15) !important;
+			backdrop-filter: blur(15px);
+			border-left: 1px solid rgba(216, 162, 118, 0.25) !important;
+		}
+
+		.page .box-1, .page .box-2 {
+			background: rgba(163, 155, 114, 0.08) !important;
+			backdrop-filter: blur(15px);
+			-webkit-backdrop-filter: blur(15px);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+			border-radius: 15px;
+			transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+		}
+		.page .box-1:hover, .page .box-2:hover {
+			box-shadow: 0 20px 50px rgba(216, 162, 118, 0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+			transform: translateY(-8px);
+			border-color: rgba(216, 162, 118, 0.3);
+		}
+
+		.pt-about .inter-icon {
+			background: rgba(255,255,255,0.03) !important;
+			border-radius: 15px;
+			padding: 25px 15px;
+			border: 1px solid rgba(255,255,255,0.05);
+			text-align: center;
+			position: relative;
+			overflow: hidden;
+			transition: all 0.4s ease;
+		}
+		.pt-about .inter-icon::before {
+			content: '';
+			position: absolute;
+			top: 0; right: 0; width: 100%; height: 100%;
+			background: linear-gradient(135deg, rgba(216,162,118,0.1), transparent);
+			opacity: 0; transition: 0.4s;
+		}
+		.pt-about .inter-icon:hover::before { opacity: 1; }
+		.pt-about .inter-icon i {
+			position: relative;
+			float: none;
+			margin: 0 auto 15px auto;
+			width: 50px; height: 50px;
+			background: rgba(216, 162, 118, 0.1);
+			border-radius: 50%;
+			display: flex; align-items: center; justify-content: center;
+			color: #d8a276;
+			font-size: 22px;
+			transition: all 0.4s ease;
+		}
+		.pt-about .inter-icon:hover i {
+			background: #d8a276;
+			color: #0e0f10;
+			transform: scale(1.1) rotate(10deg);
+			box-shadow: 0 0 20px rgba(216, 162, 118, 0.4);
+		}
+		.pt-about .inter-icon i:after { display: none; }
+		.pt-about .desc-inter h6 { position: relative; color: #fff; font-weight: 500; }
+
+		.lang-card {
+			background: rgba(255,255,255,0.03);
+			border: 1px solid rgba(255,255,255,0.05);
+			border-radius: 15px;
+			padding: 20px 10px;
+			transition: all 0.3s ease;
+			cursor: pointer;
+		}
+		.lang-card:hover {
+			background: rgba(216,162,118,0.1);
+			border-color: #d8a276;
+			transform: translateY(-5px);
+		}
+		.lang-card i { font-size: 26px; color: #d8a276; margin-bottom: 10px; display: block; }
+		.lang-card p { margin: 0; font-size: 14px; color: #ccc; }
+		.lang-card.active-lang {
+			background: linear-gradient(135deg, rgba(216,162,118,0.2), rgba(216,162,118,0.05));
+			border-color: #d8a276;
+			box-shadow: 0 0 20px rgba(216,162,118,0.2);
+		}
+		.lang-card.active-lang i, .lang-card.active-lang p { color: #fff; }
+
+		.play-btn {
+			width: 45px; height: 45px;
+			border-radius: 50%;
+			border: 1px solid rgba(216,162,118,0.5);
+			background: transparent;
+			color: #d8a276;
+			cursor: pointer;
+			display: flex; align-items: center; justify-content: center;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+		.play-btn::after {
+			content: ''; position: absolute; width: 100%; height: 100%;
+			border-radius: 50%; border: 1px solid #d8a276;
+			opacity: 0; transition: 0.3s;
+		}
+		.play-btn:hover { background: #d8a276; color: #0e0f10; transform: scale(1.05); }
+		.play-btn:hover::after { animation: ripple 1s infinite; }
+		@keyframes ripple { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+
+		.poem-box p {
+			font-family: "secondary-font", "primary-font", sans-serif;
+			transition: all 0.4s ease;
+			position: relative;
+		}
+		.poem-box:hover p { color: #d8a276 !important; text-shadow: 0 0 20px rgba(216,162,118,0.3); }
+		.poem-box span { display: inline-block; margin-top: 10px; opacity: 0.7; }
+
+		/* عنوان زبان‌ها وسط‌چین و هم‌اندازه بقیه عنوان‌ها */
+		.lang-title-wrap {
+			text-align: center !important;
+			border: none !important;
+			padding: 0 !important;
+			margin-bottom: 35px !important;
+			background: transparent !important;
+			box-shadow: none !important;
+		}
+		.lang-title-wrap h3 {
+			border: none !important;
+			box-shadow: none !important;
+			background: transparent !important;
+			padding: 0 0 10px 0 !important;
+			margin: 0 auto !important;
+			display: inline-block !important;
+			border-bottom: 2px solid #d8a276 !important;
+			color: #fff !important;
+			font-size: 24px !important;
+			font-weight: 600 !important;
+		}
+
+		@keyframes fadeInUp {
+			from { opacity: 0; transform: translateY(30px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		.page .row > div { animation: fadeInUp 0.8s ease forwards; }
+
+		/* موزیک توست */
+		.music-toast {
+			position: fixed;
+			top: -100px;
+			left: 50%;
+			transform: translateX(-50%);
+			background: rgba(20, 20, 20, 0.85);
+			backdrop-filter: blur(20px);
+			border: 1px solid rgba(255, 255, 255, 0.1);
+			color: #fff;
+			padding: 15px 25px;
+			border-radius: 20px;
+			z-index: 9999;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+			transition: top 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+			font-family: inherit;
+			min-width: 280px;
+		}
+		.music-toast.show { top: 20px; }
+		.toast-top {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			width: 100%;
+			justify-content: center;
+			margin-bottom: 12px;
+		}
+		.music-toast i {
+			color: #d8a276;
+			font-size: 16px;
+			animation: pulse 1s infinite alternate;
+		}
+		.music-toast span { font-size: 14px; font-weight: 500; letter-spacing: 0.5px; }
+		.toast-progress-wrapper {
+			width: 100%;
+			height: 5px;
+			background: rgba(255,255,255,0.1);
+			border-radius: 5px;
+			cursor: pointer;
+			position: relative;
+		}
+		.toast-progress-bar {
+			height: 100%;
+			background: linear-gradient(90deg, #d8a276, #f0d5b8);
+			border-radius: 5px;
+			width: 0%;
+			position: relative;
+			box-shadow: 0 0 15px rgba(216, 162, 118, 0.6);
+		}
+		@keyframes pulse {
+			from { transform: scale(1); opacity: 0.8; }
+			to { transform: scale(1.2); opacity: 1; }
+		}
+
+		/* منوی کشویی فیلتر گالری */
+		.gallery-filter-select {
+			display: inline-block;
+			margin: 0 auto 40px auto;
+			text-align: center;
+			width: 100%;
+		}
+		.gallery-filter-select select {
+			background: rgba(163, 155, 114, 0.15);
+			color: #fff;
+			border: 1px solid rgba(216, 162, 118, 0.4);
+			padding: 12px 35px 12px 20px;
+			border-radius: 50px;
+			font-size: 14px;
+			font-family: inherit;
+			cursor: pointer;
+			outline: none;
+			appearance: none;
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8a276' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+			background-repeat: no-repeat;
+			background-position: left 15px center;
+			background-size: 16px;
+			transition: all 0.3s ease;
+		}
+		.gallery-filter-select select:hover {
+			border-color: #d8a276;
+			background-color: rgba(216, 162, 118, 0.2);
+		}
+		.gallery-filter-select select option {
+			background: #141414;
+			color: #fff;
+		}
+
+		/* ===== نمایش فشرده و مشابه دسکتاپ در موبایل ===== */
+		@media (max-width: 767px) {
+
+			html {
+				font-size: 13px;
+			}
+
+			.container {
+				padding-left: 10px !important;
+				padding-right: 10px !important;
+				max-width: 100% !important;
+			}
+
+			.header-page h2 {
+				font-size: 20px !important;
+			}
+			.header-box h3,
+			.lang-title-wrap h3 {
+				font-size: 16px !important;
+			}
+
+			.pt-about .inter-icon {
+				padding: 12px 6px !important;
+			}
+			.pt-about .inter-icon i {
+				width: 36px !important;
+				height: 36px !important;
+				font-size: 16px !important;
+				margin-bottom: 8px !important;
+			}
+			.pt-about .desc-inter h6 {
+				font-size: 11px !important;
+			}
+
+			.lang-card {
+				padding: 10px 4px !important;
+			}
+			.lang-card i {
+				font-size: 18px !important;
+				margin-bottom: 5px !important;
+			}
+			.lang-card p {
+				font-size: 11px !important;
+			}
+
+			.experience {
+				padding: 15px !important;
+			}
+			.experience h4 {
+				font-size: 12px !important;
+			}
+			.experience span {
+				font-size: 10px !important;
+			}
+			.play-btn {
+				width: 32px !important;
+				height: 32px !important;
+			}
+
+			.poem-box p {
+				font-size: 14px !important;
+				line-height: 2 !important;
+			}
+
+			.portfolio-items .item {
+				flex: 0 0 50% !important;
+				max-width: 50% !important;
+				padding: 5px !important;
+			}
+			.portfolio-items figure {
+				margin-bottom: 10px !important;
+			}
+
+			.gallery-filter-select select {
+				padding: 8px 25px 8px 15px !important;
+				font-size: 12px !important;
+			}
+
+			.header-mobile {
+				background-color: rgba(163, 155, 114, 0.4) !important;
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div id="home">
+		<div id="about">
+			<div id="resume">
+				<div id="portfolio">
+					<div id="blog">
+						<div id="contact">
+
+							<div class="header-mobile" style="background-color: rgba(163, 155, 114, 0.4);">
+								<a class="header-toggle"><i class="fas fa-bars"></i></a>
+								<h2>منو</h2>
+							</div>
+
+							<!-- Left Block / Navigation -->
+							<nav class="header-main" data-simplebar>
+								<div class="logo"><br>
+									<img src="img/1695010-دم-نهنگ-آراسته-تصویر-برداری-جدا-شده-در-پس-زمینه-سفید.PNG" alt="logo" style="filter: drop-shadow(0 0 10px rgba(216,162,118,0.3));">
+								</div>
+								<ul>
+									<li data-tooltip="خانه" data-position="top">
+										<a href="#home" class="icon-a fas fa-home"></a>
+									</li>
+									<li data-tooltip="اطلاعات" data-position="top">
+										<a href="#about" class="icon-a fas fa-solid fa-heart"></a>
+									</li>
+									<li data-tooltip="درباره" data-position="top">
+										<a href="#resume" class="fas fa-book-open"></a>
+									</li>
+									<li data-tooltip="عکس" data-position="top">
+										<a href="#portfolio" class="icon-p fas fa-camera"></a>
+									</li>
+								</ul>
+								<a class="music-bg">
+									<div class="lines">
+										<span></span><span></span><span></span><span></span><span></span><span></span>
+									</div>
+									<p>صدا</p>
+								</a>
+							</nav>
+
+							<!-- Home Section -->
+							<div class="pt-home" style="background-image: url('img/IMG_20260707_194155_748.jpg')">
+								<section>
+									<div class="banner">
+										<h1 style="text-shadow: 0 5px 20px rgba(0,0,0,0.5);">نسترن</h1>
+										<p class="cd-headline rotate-1">
+											<span class="cd-words-wrapper">
+												<b class="is-visible">پزشک</b>
+												<b>مدل عکاسی</b>
+												<b>مترجم</b>
+											</span>
+										</p>
+									</div>
+									<div class="social">
+										<ul>
+											<li><a href="https://t.me/Nstrn_yv" target="_blank"><i class="fab fa-telegram"></i></a></li>
+											<li><a href="https://instagram.com/nastaran_yvri" target="_blank"><i class="fab fa-instagram"></i></a></li>
+										</ul>
+									</div>
+								</section>
+							</div>
+
+							<!-- About Section -->
+							<div class="page pt-about" data-simplebar style="background-color: #a39b724d;">
+								<section class="container">
+									<div class="header-page mt-70 mob-mt">
+										<h2>یه سری اطلاعات درباره‌ی خانومی</h2>
+										<span></span>
+									</div>
+
+									<!-- Interests -->
+									<div class="row mt-100">
+										<div class="col-md-12">
+											<div class="header-box mb-50">
+												<h3>علایق</h3>
+											</div>
+										</div>
+										<div class="col-lg-12 col-sm-12">
+											<div class="box-2" style="padding: 30px; background: rgba(163, 155, 114, 0.08) !important;">
+												<div class="row">
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-music"></i>
+															<div class="desc-inter"><h6>اهنگ های ابی</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-paw"></i>
+															<div class="desc-inter"><h6>لاک پشت</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="far fa-image"></i>
+															<div class="desc-inter"><h6>عکس گرفتن</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-utensils"></i>
+															<div class="desc-inter"><h6>فسنجون</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-plane"></i>
+															<div class="desc-inter"><h6>سفر دور دنیا</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-book"></i>
+															<div class="desc-inter"><h6>کتاب</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-water"></i>
+															<div class="desc-inter"><h6>وال ابی</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon">
+															<i class="fas fa-spa"></i>
+															<div class="desc-inter"><h6>گل</h6></div>
+														</div>
+													</div>
+												</div>
+												<div style="text-align: center; margin-top: 30px;">
+													<a href="https://zeynabazimi863-hue.github.io/nastaran/" target="_blank" style="display:inline-block; color:#d8a276; text-decoration:none; border-bottom:1px dashed #d8a276; padding-bottom:3px; font-size:14px;">مشاهده لیست کاملتر</a>
+													<br>البته سایت همیشه درحال اپدیت شدن است
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<br><br>
+
+									<!-- Dislikes -->
+									<div class="row mt-100">
+										<div class="col-md-12">
+											<div class="header-box mb-50">
+												<h3>اونایی که خیلی دوست نداره</h3>
+											</div>
+										</div>
+										<div class="col-lg-12 col-sm-12">
+											<div class="box-2" style="padding: 30px; background: rgba(163, 155, 114, 0.08) !important;">
+												<div class="row">
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="bi bi-emoji-dizzy-fill" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>دروغ</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="fas fa-mortar-pestle" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>نمک زیاد</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="bi bi-circle-half" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>ترکیب سیاه و سفید</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="bi bi-cup-hot-fill" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>ابگوشت</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="fas fa-hourglass-half" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>منتظر نموندن برای جواب پیام</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="bi bi-hand-index-thumb-fill" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>شوخی دستی</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="fas fa-mug-hot" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>خامه</h6></div>
+														</div>
+													</div>
+													<div class="col-lg-3 col-sm-6">
+														<div class="inter-icon" style="border-color: rgba(216,162,118,0.2);">
+															<i class="bi bi-cup-straw" style="background: rgba(216,162,118,0.1);"></i>
+															<div class="desc-inter"><h6>نوشابه</h6></div>
+														</div>
+													</div>
+												</div>
+												<div style="text-align: center; margin-top: 30px;">
+													<a href="https://zeynabazimi863-hue.github.io/nastaran/" target="_blank" style="display:inline-block; color:#d8a276; text-decoration:none; border-bottom:1px dashed #d8a276; padding-bottom:3px; font-size:14px;">مشاهده لیست کاملتر</a>
+													<br>البته سایت همیشه درحال اپدیت شدن است
+												</div>
+											</div>
+										</div>
+									</div>
+
+									<br><br>
+
+									<!-- Poems -->
+									<div class="row mt-100">
+										<div class="col-md-12">
+											<div class="header-box mb-50">
+												<h3>شعرها و جمله‌هایی که دوست داره</h3>
+											</div>
+										</div>
+										<div class="col-lg-12 col-sm-12">
+											<div class="box-2" style="padding: 50px; background: rgba(163, 155, 114, 0.08) !important; text-align: center;">
+												<div class="poem-box" style="margin-bottom: 30px;">
+													<p style="font-size: 20px; line-height: 2.5; color: #fff;">تو محالی و به ممکن شدنت درگیرم <br> من همانم که تو غمگین بشوی میمیرم</p>
+													<span style="color: #d8a276; font-size: 13px;">- از شعرهای مورد علاقه</span>
+												</div>
+												<hr style="border-color: #ffffff1a; margin: 30px 0;">
+												<div class="poem-box" style="margin-bottom: 30px;">
+													<p style="font-size: 20px; line-height: 2.5; color: #fff;">صورتت را به چه <br> تشبیه کنم ؟ <br> ماه بیجا بکند <br> مثل تو زیبا باشد</p>
+													<span style="color: #d8a276; font-size: 13px;">- یاد تو افتادم</span>
+												</div>
+												<hr style="border-color: #ffffff1a; margin: 30px 0;">
+												<div class="poem-box">
+													<p style="font-size: 20px; line-height: 2.5; color: #fff;">«زندگی شاید همان لحظه‌ایست که در آن، به تماشای یک گل می‌ایستی»</p>
+													<span style="color: #d8a276; font-size: 13px;">- نقل قول دلنشین</span>
+												</div>
+											</div>
+										</div>
+									</div>
+									<br><br>
+								</section>
+							</div>
+
+							<!-- Resume Section -->
+							<div class="page pt-resume" data-simplebar style="background-color: #a39b724d;">
+								<section class="container">
+									<div class="header-page mt-70 mob-mt">
+										<h2>دنیای نسترن</h2>
+										<span></span>
+									</div>
+
+									<div class="row mt-100">
+										<div class="col-lg-4 col-sm-12">
+											<div class="header-box mb-50">
+												<h3>در یک نگاه</h3>
+											</div>
+											<div class="experience box-1" style="padding: 35px;">
+												<div style="display: flex; align-items: center; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;">
+													<i class="fas fa-birthday-cake" style="font-size: 22px; color: #d8a276; margin-left: 20px; width: 25px; text-align: center;"></i>
+													<div>
+														<p style="margin: 0; color: #888; font-size: 12px; margin-bottom: 5px;">متولد</p>
+														<h4 style="margin: 0; font-size: 16px; color: #fff;">۱۷ خرداد ۱۳۸۶</h4>
+													</div>
+												</div>
+												<div style="display: flex; align-items: center; margin-bottom: 25px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 20px;">
+													<i class="fas fa-map-marker-alt" style="font-size: 22px; color: #d8a276; margin-left: 20px; width: 25px; text-align: center;"></i>
+													<div>
+														<p style="margin: 0; color: #888; font-size: 12px; margin-bottom: 5px;">زندگی در</p>
+														<h4 style="margin: 0; font-size: 16px; color: #fff;">تهران</h4>
+													</div>
+												</div>
+												<div style="display: flex; align-items: center;">
+													<i class="fas fa-graduation-cap" style="font-size: 22px; color: #d8a276; margin-left: 20px; width: 25px; text-align: center;"></i>
+													<div>
+														<p style="margin: 0; color: #888; font-size: 12px; margin-bottom: 5px;">دانشجوی</p>
+														<h4 style="margin: 0; font-size: 16px; color: #fff;">پزشکی</h4>
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<div class="col-lg-8 col-sm-12">
+											<div class="header-box mb-50 mob-box-mt">
+												<h3>روحیات من</h3>
+											</div>
+											<div class="experience box-2" style="padding: 35px; height: 100%;">
+												<p style="line-height: 2.2; font-size: 15px; text-align: justify; color: #ddd;">
+													سلام! من نسترنم، یه آدم عاشق زندگی، عکاسی و سفر. خیلی وقت‌ها با یه آهنگ از ابی و یه فنجون قهوه، دنیای خودم رو می‌سازم. اینجا قراره یه گوشه‌ای از دنیای من رو ببینید؛ از چیزهایی که خوشحالم می‌کنن تا لحظه‌هایی که برام ارزشمندن.
+												</p>
+												<blockquote style="background: rgba(0,0,0,0.3); border-right: 4px solid #d8a276; padding: 20px; margin-top: 25px; border-radius: 0 10px 10px 0;">
+													<p style="margin: 0; font-style: italic; color: #d8a276; font-size: 15px;">
+														«زندگی شاید همان لحظه‌ایست که در آن، به تماشای یک گل می‌ایستی.»
+													</p>
+												</blockquote>
+											</div>
+										</div>
+									</div>
+
+									<div class="row mt-100">
+										<!-- Languages -->
+										<div class="col-lg-6 col-sm-12">
+											<div class="lang-title-wrap">
+												<h3>زبان‌ها</h3>
+											</div>
+											<div class="experience box-1" style="padding: 35px;">
+												<div class="row text-center">
+													<div class="col-4 mb-4">
+														<div class="lang-card">
+															<i class="fas fa-language"></i>
+															<p>فارسی</p>
+														</div>
+													</div>
+													<div class="col-4 mb-4">
+														<div class="lang-card active-lang">
+															<i class="fas fa-star" style="font-size: 10px; color: #ffd700; position: absolute; top: 10px; right: 15px;"></i>
+															<i class="fas fa-language"></i>
+															<p>انگلیسی</p>
+														</div>
+													</div>
+													<div class="col-4 mb-4">
+														<div class="lang-card">
+															<i class="fas fa-language"></i>
+															<p>آلمانی</p>
+														</div>
+													</div>
+													<div class="col-4 mb-4">
+														<div class="lang-card">
+															<i class="fas fa-language"></i>
+															<p>فرانسه</p>
+														</div>
+													</div>
+													<div class="col-4 mb-4">
+														<div class="lang-card">
+															<i class="fas fa-language"></i>
+															<p>ترکی</p>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+
+										<!-- Playlist -->
+										<div class="col-lg-6 col-sm-12">
+											<div class="header-box mb-50 mob-box-mt">
+												<h3>پلی‌لیست روزهای من</h3>
+											</div>
+											<div class="experience box-2" style="padding: 35px;">
+												<div style="display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+													<button onclick="togglePlay('audio1', this)" class="play-btn">
+														<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>
+													</button>
+													<div style="margin-right: 20px;">
+														<h4 style="font-size: 15px; margin: 0; color: #fff;">خیلی قشنگه</h4>
+														<span style="font-size: 12px; color: #888;">ریمیکس</span>
+													</div>
+													<audio id="audio1" preload="none" onended="resetPlayBtn(this)"><source src="audio/6961307720_final_1764439310.mp3" type="audio/mpeg"></audio>
+												</div>
+												<div style="display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+													<button onclick="togglePlay('audio2', this)" class="play-btn">
+														<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>
+													</button>
+													<div style="margin-right: 20px;">
+														<h4 style="font-size: 15px; margin: 0; color: #fff;">Elahi Nadaani</h4>
+														<span style="font-size: 12px; color: #888;">Ali Saedi</span>
+													</div>
+													<audio id="audio2" preload="none" onended="resetPlayBtn(this)"><source src="audio/Ali Saedi - Elahi Nadaani.mp3" type="audio/mpeg"></audio>
+												</div>
+												<div style="display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+													<button onclick="togglePlay('audio3', this)" class="play-btn">
+														<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>
+													</button>
+													<div style="margin-right: 20px;">
+														<h4 style="font-size: 15px; margin: 0; color: #fff;">Goreez</h4>
+														<span style="font-size: 12px; color: #888;">Ebi</span>
+													</div>
+													<audio id="audio3" preload="none" onended="resetPlayBtn(this)"><source src="audio/Ebi - Goreez (320).mp3" type="audio/mpeg"></audio>
+												</div>
+												<div style="display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+													<button onclick="togglePlay('audio4', this)" class="play-btn">
+														<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>
+													</button>
+													<div style="margin-right: 20px;">
+														<h4 style="font-size: 15px; margin: 0; color: #fff;">Moroor</h4>
+														<span style="font-size: 12px; color: #888;">Haamim</span>
+													</div>
+													<audio id="audio4" preload="none" onended="resetPlayBtn(this)"><source src="audio/Haamim-Moroor-320.mp3" type="audio/mpeg"></audio>
+												</div>
+												<div style="display: flex; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px;">
+													<button onclick="togglePlay('audio5', this)" class="play-btn">
+														<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>
+													</button>
+													<div style="margin-right: 20px;">
+														<h4 style="font-size: 15px; margin: 0; color: #fff;">Khaar</h4>
+														<span style="font-size: 12px; color: #888;">Amir Tataloo</span>
+													</div>
+													<audio id="audio5" preload="none" onended="resetPlayBtn(this)"><source src="audio/Amir Tataloo - Khaar.mp3" type="audio/mpeg"></audio>
+												</div>
+												<div style="display: flex; align-items: center;">
+													<button onclick="togglePlay('audio6', this)" class="play-btn">
+														<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>
+													</button>
+													<div style="margin-right: 20px;">
+														<h4 style="font-size: 15px; margin: 0; color: #fff;">Khiale Khosh</h4>
+														<span style="font-size: 12px; color: #888;">Alireza Ghorbani</span>
+													</div>
+													<audio id="audio6" preload="none" onended="resetPlayBtn(this)"><source src="audio/Alireza Ghorbani - Khiale Khosh (320).mp3" type="audio/mpeg"></audio>
+												</div>
+											</div>
+										</div>
+									</div>
+									<br><br>
+								</section>
+							</div>
+
+							<!-- Portfolio Section -->
+							<div class="page pt-portfolio" style="background-color:#a39b724d;" data-simplebar>
+								<section class="container">
+									<div class="header-page mt-70 mob-mt">
+										<h2>نمونه گل کاری ناب</h2>
+										<span></span>
+									</div>
+
+									<div class="row portfolio-items mt-100 mb-100">
+										<div class="item col-lg-4 col-sm-6 graphic">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/photo_2026-12-25_09-08-17.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>توچال</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/photo_2026-12-25_09-08-17.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 graphic">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20261106_124648_046.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>طبیعت</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20261106_124648_046.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 graphic">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20261106_124651_292.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>مدل</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20261106_124651_292.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260228_001900_249.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>جنوب</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260228_001900_249.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/photo_2026-12-25_09-08-11.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>ایینه</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/photo_2026-12-25_09-08-11.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20261106_131008_176.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>شمال</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20261106_131008_176.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 brand">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260617_002355_831.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>کافه</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260617_002355_831.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 graphic">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20261106_124649_559.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>مدل</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20261106_124649_559.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260913_211351_944.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>کافه</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260913_211351_944.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260913_211318_696.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>ایینه</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260913_211318_696.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 brand">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260913_210730_868.JPG">
+												<figcaption>
+													<h3></h3>
+													<p>عکاسی</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260913_210730_868.JPG"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 graphic">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260913_212846_358.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>ایینه</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260913_212846_358.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 graphic">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/photo_2026-12-25_09-07-55.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>توچال</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/photo_2026-12-25_09-07-55.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20261106_133830_717.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>مدل</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20261106_133830_717.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20260913_211719_394.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>کیش</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20260913_211719_394.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 design">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20261106_135001_411.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>عکاسی</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20261106_135001_411.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+										<div class="item col-lg-4 col-sm-6 brand">
+											<figure style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+												<img alt="" src="img/IMG_20240905_010435_997.jpg">
+												<figcaption>
+													<h3></h3>
+													<p>ایینه</p><i class="fas fa-image"></i>
+													<a class="image-link" href="img/IMG_20240905_010435_997.jpg"></a>
+												</figcaption>
+											</figure>
+										</div>
+									</div>
+								</section>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- موزیک توست -->
+	<div class="music-toast" id="musicToast">
+		<div class="toast-top">
+			<i class="fas fa-music"></i>
+			<span id="toastText">در حال پخش...</span>
+		</div>
+		<div class="toast-progress-wrapper" id="toastProgressWrapper">
+			<div class="toast-progress-bar" id="toastProgressBar"></div>
+		</div>
+	</div>
+
+	<!-- اسکریپت‌ها -->
+	<script src="js/plugins/jquery-3.6.0.min.js"></script>
+	<script src="js/plugins/bootstrap.bundle.min.js"></script>
+	<script src="js/plugins/owl.carousel.min.js"></script>
+	<script src="js/plugins/jquery.magnific-popup.min.js"></script>
+	<script src="js/plugins/simplebar.min.js"></script>
+	<script src="js/plugins/jquery.animatedheadline.js"></script>
+	<script src="js/plugins/isotope.pkgd.min.js"></script>
+	<script src="js/main.js"></script>
+
+	<script>
+		var currentAudio = null;
+		var toastProgressBar = document.getElementById('toastProgressBar');
+		var toastProgressWrapper = document.getElementById('toastProgressWrapper');
+		var toast = document.getElementById('musicToast');
+		var toastText = document.getElementById('toastText');
+
+		function togglePlay(audioId, btnElement) {
+			var audio = document.getElementById(audioId);
+			var icon = btnElement.querySelector('i');
+			var songTitle = btnElement.parentElement.querySelector('h4').innerText;
+
+			var allAudios = document.querySelectorAll('audio');
+			var allBtns = document.querySelectorAll('button[onclick^="togglePlay"]');
+
+			allAudios.forEach(function(a) {
+				if(a.id !== audioId) {
+					a.pause();
+					a.currentTime = 0;
+				}
+			});
+			allBtns.forEach(function(b) {
+				if (b !== btnElement) {
+					b.innerHTML = '<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>';
+				}
+			});
+
+			if (audio.paused) {
+				audio.play();
+				currentAudio = audio;
+				icon.className = 'fas fa-pause';
+				icon.style.marginRight = '0';
+				toastText.innerText = "در حال پخش: " + songTitle;
+				toast.classList.add('show');
+			} else {
+				audio.pause();
+				icon.className = 'fas fa-play';
+				icon.style.marginRight = '-2px';
+				toast.classList.remove('show');
+			}
+		}
+
+		setInterval(function() {
+			if (currentAudio && !currentAudio.paused) {
+				var percent = (currentAudio.currentTime / currentAudio.duration) * 100;
+				toastProgressBar.style.width = percent + '%';
+			}
+		}, 100);
+
+		toastProgressWrapper.addEventListener('click', function(e) {
+			if (currentAudio) {
+				var rect = toastProgressWrapper.getBoundingClientRect();
+				var clickX = e.clientX - rect.left;
+				var percent = clickX / rect.width;
+				currentAudio.currentTime = percent * currentAudio.duration;
+			}
+		});
+
+		function resetPlayBtn(audioElement) {
+			var btn = audioElement.parentElement.querySelector('button');
+			if(btn) {
+				btn.innerHTML = '<i class="fas fa-play" style="font-size: 14px; margin-right: -2px;"></i>';
+			}
+			toastProgressBar.style.width = '0%';
+			toast.classList.remove('show');
+			currentAudio = null;
+		}
+	</script>
+</body>
+</html>
